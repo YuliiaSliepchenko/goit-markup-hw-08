@@ -141,7 +141,8 @@
 }
 
 [aria-labelledby="faq-home"] {
-  background: #f5f7fa;
+  background: var(--header-bg-color, #0a102e);
+  color: #fff;
 }
 
 [aria-labelledby="faq-home"] > .conteiner {
@@ -152,7 +153,7 @@
 }
 
 [aria-labelledby="faq-home"] .h2-title {
-  color: var(--header-bg-color, #0a102e);
+  color: #fff;
 }
 
 [aria-labelledby="faq-home"] .faq-list {
@@ -163,15 +164,15 @@
 
 [aria-labelledby="faq-home"] details {
   padding: 0;
-  border: 1px solid #dce3ec;
+  border: 1px solid #35425b;
   border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 4px 18px rgba(10, 16, 46, 0.035);
+  background: #17223d;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
 }
 
 [aria-labelledby="faq-home"] details[open] {
-  border-color: #78cbb4;
-  box-shadow: 0 6px 24px rgba(10, 16, 46, 0.06);
+  border-color: var(--accent-color, #a9fee9);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
 }
 
 [aria-labelledby="faq-home"] summary {
@@ -182,7 +183,7 @@
   padding: 24px;
   list-style: none;
   cursor: pointer;
-  color: var(--header-bg-color, #0a102e);
+  color: #fff;
   font-size: 17px;
   line-height: 1.5;
   font-weight: 700;
@@ -198,8 +199,8 @@
   flex: 0 0 10px;
   width: 10px;
   height: 10px;
-  border-right: 2px solid #23745e;
-  border-bottom: 2px solid #23745e;
+  border-right: 2px solid var(--accent-color, #a9fee9);
+  border-bottom: 2px solid var(--accent-color, #a9fee9);
   transform: rotate(45deg);
 }
 
@@ -208,18 +209,18 @@
 }
 
 [aria-labelledby="faq-home"] summary:hover {
-  background: #f0fbf7;
+  background: #202d49;
 }
 
 [aria-labelledby="faq-home"] summary:focus-visible {
-  outline: 3px solid #23745e;
+  outline: 3px solid var(--accent-color, #a9fee9);
   outline-offset: 3px;
 }
 
 [aria-labelledby="faq-home"] .discription {
   margin: 0;
   padding: 0 24px 24px;
-  color: #48556a;
+  color: #dce3f3;
   font-size: 16px;
 }
 
