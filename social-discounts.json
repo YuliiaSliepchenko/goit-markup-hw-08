@@ -1,0 +1,28 @@
+{
+  "categories": [
+    { "id": "standard", "name": "Стандартна вартість", "percent": 0 },
+    { "id": "active_military_children", "name": "Діти чинних військовослужбовців", "percent": 15 },
+    { "id": "veteran_children", "name": "Діти ветеранів та УБД", "percent": 15 },
+    { "id": "fallen_children", "name": "Діти загиблих захисників України", "percent": 30 },
+    { "id": "missing_children", "name": "Діти зниклих безвісти захисників", "percent": 30 },
+    { "id": "captured_children", "name": "Діти полонених захисників", "percent": 30 },
+    { "id": "idp_children", "name": "Діти ВПО", "percent": 15 },
+    { "id": "large_family_children", "name": "Діти з багатодітних родин", "percent": 15 },
+    { "id": "disabled_children", "name": "Діти з інвалідністю", "percent": 15 },
+    { "id": "orphans", "name": "Діти-сироти", "percent": 30 },
+    { "id": "second_child", "name": "Друга дитина з одної родини", "percent": 10 },
+    { "id": "third_plus_child", "name": "Третя та наступні діти з родини", "percent": 20 }
+  ],
+  "courses": {
+    "index.html": { "id": "it-school", "name": "Навчання в ItEnAi School", "basePackagePrice": 10800, "lessonCount": 24 },
+    "game_develop.html": { "id": "game-develop", "name": "Розробка ігор", "basePackagePrice": 4799, "lessonCount": 24 },
+    "bloging.html": { "id": "bloging", "name": "Блогінг для дітей", "basePackagePrice": 3599, "lessonCount": 24 },
+    "python-dlya-ditey.html": { "id": "python", "name": "Python для дітей", "basePackagePrice": 3999, "lessonCount": 24 },
+    "roblox-studio-dlya-ditey.html": { "id": "roblox", "name": "Roblox Studio для дітей", "basePackagePrice": 3799, "lessonCount": 24 },
+    "it-school-for-kids.html": { "id": "it-school-kids", "name": "Онлайн IT-школа для дітей", "basePackagePrice": 4999, "lessonCount": 24 },
+    "AI_new.html": { "id": "ai", "name": "Курс штучного інтелекту", "basePackagePrice": 3999, "lessonCount": 24 },
+    "3D-modeling_new.html": { "id": "3d-modeling", "name": "3D-моделювання для дітей", "basePackagePrice": 4999, "lessonCount": 24 },
+    "3Dmodeling.html": { "id": "3d-modeling", "name": "3D-моделювання для дітей", "basePackagePrice": 4999, "lessonCount": 24 },
+    "ai.html": { "id": "ai", "name": "Курс штучного інтелекту", "basePackagePrice": 3999, "lessonCount": 24 }
+  }
+}

@@ -1,10 +1,15 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 
 dotenv.config();
 
 const app = express();
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DISCOUNT_CONFIG_PATH = path.join(__dirname, "..", "social-discounts.json");
 
 // CORS (можна лишити так для локального тесту)
 app.use(
@@ -15,6 +20,7 @@ app.use(
 );
 
 app.use(express.json({ limit: "2mb" }));
+app.use(express.static(path.join(__dirname, "..")));
 
 const PORT = process.env.PORT || 5050;
 
@@ -68,6 +74,27 @@ app.get("/", (req, res) => {
 });
 
 app.get("/health", (req, res) => res.send("OK ✅"));
+
+app.get("/api/social-discounts", (req, res) => {
+  try {
+    const config = JSON.parse(fs.readFileSync(DISCOUNT_CONFIG_PATH, "utf8"));
+    res.json(config);
+  } catch (error) {
+    res.status(500).json({ error: "Social discount configuration is unavailable" });
+  }
+});
+
+app.put("/api/social-discounts", (req, res) => {
+  try {
+    if (!req.body || !Array.isArray(req.body.categories) || !req.body.courses) {
+      return res.status(400).json({ error: "Invalid social discount configuration" });
+    }
+    fs.writeFileSync(DISCOUNT_CONFIG_PATH, JSON.stringify(req.body, null, 2), "utf8");
+    res.json({ ok: true });
+  } catch (error) {
+    res.status(500).json({ error: "Could not save social discount configuration" });
+  }
+});
 
 /**
  * 1) Create session token (FULL mode)

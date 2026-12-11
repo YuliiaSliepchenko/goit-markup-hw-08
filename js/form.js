@@ -39,6 +39,16 @@
       status: 'new'
     };
 
+    const discountFields = [
+      'course_id', 'course_name', 'lesson_count', 'social_category',
+      'discount_percent', 'standard_price', 'personal_price', 'saving',
+      'confirmation_status'
+    ];
+    discountFields.forEach((field) => {
+      const value = formData.get(field);
+      if (value !== null) payload[field] = value.toString();
+    });
+
     try {
       // 1. Головне: швидко відправляємо в Formspree
       const formspreeResponse = await fetch(form.action, {

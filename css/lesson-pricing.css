@@ -1,0 +1,295 @@
+.lesson-pricing {
+  --pricing-accent: #135b4c;
+  --pricing-tint: #e2faf3;
+  --pricing-border: #c6e9df;
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--pricing-border);
+  border-radius: 16px;
+  background: #fff;
+  color: #17233c;
+  text-align: left;
+}
+
+.lesson-pricing[data-theme="sky"],
+.lesson-pricing[data-theme="thanks"] {
+  --pricing-accent: #1d4e99;
+  --pricing-tint: #eef6ff;
+  --pricing-border: #dbeafe;
+}
+
+.lesson-pricing[data-theme="violet"] {
+  --pricing-accent: #6d28d9;
+  --pricing-tint: #f5f0ff;
+  --pricing-border: #e9dcff;
+}
+
+.lesson-pricing[data-theme="plain"] {
+  --pricing-accent: #334155;
+  --pricing-tint: #f8fafc;
+  --pricing-border: #e2e8f0;
+}
+
+.lesson-pricing[data-theme="thanks"] {
+  max-width: 720px;
+}
+
+.lesson-pricing h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.lesson-pricing__rates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.lesson-pricing__rates > div {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--pricing-tint);
+}
+
+.lesson-pricing__rates dt {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lesson-pricing__rates dd {
+  margin: 4px 0 0;
+  color: var(--pricing-accent);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lesson-pricing .lesson-pricing__referral {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--pricing-border);
+  color: inherit;
+  line-height: 1.5;
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.lesson-pricing__referral strong {
+  color: var(--pricing-accent);
+}
+
+@media (max-width: 560px) {
+  .lesson-pricing__rates {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lesson-pricing--plans {
+  --pricing-accent: var(--home-violet);
+  --pricing-tint: var(--home-violet-tint);
+  --pricing-border: #ddd5f6;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(44px, 7vw, 88px) clamp(16px, 5vw, 48px);
+  border: 0;
+  border-radius: 0;
+  background: var(--home-blue);
+  color: var(--home-navy);
+  text-align: center;
+}
+
+.lesson-pricing--plans h2 {
+  font: 700 var(--home-heading-size)/1.15 Roboto, Arial, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.lesson-pricing--plans h2 span {
+  color: var(--pricing-accent);
+}
+
+.lesson-pricing__intro {
+  margin: 0 auto clamp(24px, 5vw, 48px);
+  color: #475569;
+  line-height: 1.6;
+}
+
+.lesson-pricing__plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 28px);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.lesson-pricing__plan {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--pricing-border);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 14px 32px rgba(23, 35, 60, 0.08);
+}
+
+.lesson-pricing__plan h3 {
+  margin: 0 0 16px;
+  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+}
+
+.lesson-pricing__price {
+  margin: 0;
+  color: var(--pricing-accent);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.lesson-pricing__price span {
+  display: block;
+  margin-top: 8px;
+  color: #475569;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.lesson-pricing__features {
+  display: grid;
+  gap: 12px;
+  margin: 26px 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.lesson-pricing__features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.45;
+}
+
+.lesson-pricing__features li::before {
+  content: "";
+  flex: 0 0 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: center / 14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E") var(--pricing-accent);
+}
+
+.lesson-pricing__button {
+  margin-top: auto;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--pricing-accent);
+  border-radius: 12px;
+  background: var(--pricing-tint);
+  color: var(--pricing-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lesson-pricing__button:hover,
+.lesson-pricing__button:focus-visible {
+  background: var(--pricing-accent);
+  color: #fff;
+}
+
+.lesson-pricing__packages {
+  min-width: 0;
+}
+
+.lesson-pricing__column {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+}
+
+.lesson-pricing__packages h4 {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+}
+
+.lesson-pricing__package-intro {
+  margin: 16px 0 0;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.lesson-pricing__package-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.lesson-pricing__package {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px;
+  border: 1px solid var(--pricing-border);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.lesson-pricing__package h5 {
+  margin: 0 0 6px;
+  color: var(--pricing-accent);
+  font-size: 1.125rem;
+}
+
+.lesson-pricing__package-unit,
+.lesson-pricing__package-saving {
+  margin: 0;
+  color: #475569;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.lesson-pricing__package-total {
+  margin: 14px 0 5px;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lesson-pricing__package-saving {
+  margin-bottom: 14px;
+}
+
+.lesson-pricing__package-saving--highlight {
+  align-self: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--pricing-tint);
+  color: var(--pricing-accent);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  font-weight: 700;
+}
+
+.lesson-pricing__package .lesson-pricing__button {
+  align-self: center;
+  width: min(100%, 170px);
+}
+
+@media (max-width: 820px) {
+  .lesson-pricing__plans {
+    grid-template-columns: minmax(0, 440px);
+    justify-content: center;
+  }
+
+  .lesson-pricing__column + .lesson-pricing__column {
+    margin-top: 16px;
+  }
+}
+
+@media (forced-colors: active) {
+  .lesson-pricing--plans h2 span {
+    background: none;
+    color: CanvasText;
+  }
+}

@@ -21,7 +21,7 @@
   <style>
     body {
   margin: 0;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -32,7 +32,7 @@
   background-size: 300% 300%;
   animation: gradientWave 8s ease-in-out infinite;
   text-align: center;
-  overflow: hidden;
+
 }
 
 /* 🌊 рух кольорів */
@@ -102,6 +102,7 @@ p {
   .button { padding: 10px 20px; font-size: 0.9rem; }
 }
   </style>
+  <link rel="stylesheet" href="./css/lesson-pricing.css" />
 </head>
 
 <body>
@@ -109,6 +110,28 @@ p {
   <p>Ми зв’яжемось із вами найближчим часом 💛</p>
   <a href="index.html" class="button">⬅ Повернутись на головну</a>
   <a href="game_develop.html" class="button">⬅ Повернутись на ігрову розробку</a>
+
+  <section class="lesson-pricing" aria-labelledby="lesson-pricing-title" data-theme="thanks">
+    <h2 id="lesson-pricing-title">Вартість одного заняття</h2>
+    <dl class="lesson-pricing__rates">
+      <div>
+        <dt>Групове</dt>
+        <dd>300 грн</dd>
+      </div>
+      <div>
+        <dt>Індивідуальне</dt>
+        <dd>450 грн</dd>
+      </div>
+      <div>
+        <dt>Англомовне</dt>
+        <dd>550 грн</dd>
+      </div>
+    </dl>
+    <p class="lesson-pricing__referral">
+      <strong>Реферальна програма · −15%</strong>
+      для багатодітних сімей, сімей військових і внутрішньо переміщених осіб (ВПО).
+    </p>
+  </section>
 
   <!-- ✅ Подія GA4 для сторінки подяки -->
   <script>

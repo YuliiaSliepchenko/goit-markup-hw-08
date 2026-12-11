@@ -1,0 +1,19 @@
+.starfield-surface {
+  isolation: isolate;
+}
+
+.starfield-surface--static {
+  position: relative;
+}
+
+.starfield-layer {
+  position: absolute;
+  left: 0;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+}
+
+.starfield-layer[hidden] {
+  display: none;
+}
