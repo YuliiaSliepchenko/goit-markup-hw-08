@@ -151,6 +151,30 @@
         line-height: 1.5;
       }
 
+      [aria-labelledby="about-itenai"] .about-school__intro p.discription {
+        color: #dce3f3;
+      }
+
+      [aria-labelledby="about-itenai"] .about-school__intro p.discription:last-of-type {
+        color: var(--accent-color, #a9fee9);
+      }
+
+      [aria-labelledby="about-itenai"] .about-school__projects {
+        background: #17223d;
+        border-color: #35425b;
+      }
+
+      [aria-labelledby="about-itenai"] .about-school__projects h3,
+      [aria-labelledby="about-itenai"] .about-school__projects li::marker,
+      [aria-labelledby="about-itenai"] .clients-row__item .discription {
+        color: var(--accent-color, #a9fee9);
+      }
+
+      [aria-labelledby="about-itenai"] .clients-row__item {
+        background: transparent;
+        border-color: #35425b;
+      }
+
       [aria-labelledby="faq-home"] .faq-list {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -1203,7 +1227,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
 </section>
 
-      <section class="section home-band" aria-labelledby="about-itenai">
+      <section class="section home-band home-band--dark" aria-labelledby="about-itenai">
         <div class="conteiner home-band__inner">
           <div class="about-school__layout">
             <div class="about-school__intro">
