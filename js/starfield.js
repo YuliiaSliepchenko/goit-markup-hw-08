@@ -13,9 +13,16 @@
     if (!context) continue;
     layer.className = 'starfield-layer';
     layer.setAttribute('aria-hidden', 'true');
+    layer.style.position = 'absolute';
+    layer.hidden = true;
     if (style.position === 'static') element.classList.add('starfield-surface--static');
     element.classList.add('starfield-surface');
     element.prepend(layer);
+    if (getComputedStyle(element).isolation !== 'isolate') {
+      layer.remove();
+      element.classList.remove('starfield-surface', 'starfield-surface--static');
+      continue;
+    }
     const lightBackground = element.matches('.home-content > .home-band:not(.home-band--dark)');
     surfaces.push({ element, layer, context, lightBackground });
   }

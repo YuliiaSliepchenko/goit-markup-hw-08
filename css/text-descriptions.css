@@ -227,6 +227,12 @@
 
 .home-content > .hero-section {
   max-width: none;
+  padding-inline: clamp(16px, 5vw, 60px);
+}
+
+.home-content .hero-section__title {
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .home-content > .hero-section:hover {
@@ -257,6 +263,7 @@
   max-width: var(--home-content-width);
   margin: 0 auto;
   padding: 0;
+  min-width: 0;
 }
 
 .home-band--dark .h2-title {
@@ -469,9 +476,11 @@
 .action-photo--courses .action-photo__list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-content: center;
   gap: clamp(16px, 3vw, 28px);
   width: 100%;
   margin: 0 auto;
+  padding: 0;
 }
 
 .action-photo--courses .action-photo__item {
