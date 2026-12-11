@@ -276,6 +276,8 @@
 .hero-section--full-image .hero-section__picture,
 .hero-section--full-image .hero-section__conteiner {
   grid-area: 1 / 1;
+  justify-self: center;
+  width: min(1600px, calc(100% - clamp(24px, 6vw, 96px)));
 }
 
 .hero-section__picture {
