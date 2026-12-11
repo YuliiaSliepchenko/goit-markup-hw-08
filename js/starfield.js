@@ -73,15 +73,18 @@
   function paintSurfaces() {
     for (const { element, layer, context, lightBackground } of surfaces) {
       const bounds = element.getBoundingClientRect();
-      const left = Math.max(0, Math.ceil(bounds.left + element.clientLeft));
-      const top = Math.max(0, Math.ceil(bounds.top + element.clientTop));
-      const right = Math.min(width, Math.floor(bounds.left + element.clientLeft + element.clientWidth));
-      const bottom = Math.min(height, Math.floor(bounds.top + element.clientTop + element.clientHeight));
+      // Use the same viewport boundary on both sides of a section join.
+      const left = Math.max(0, bounds.left);
+      const top = Math.max(0, bounds.top);
+      const right = Math.min(width, bounds.right);
+      const bottom = Math.min(height, bounds.bottom);
       layer.hidden = right <= left || bottom <= top;
       if (layer.hidden) continue;
 
-      const pixelWidth = Math.round((right - left) * dpr);
-      const pixelHeight = Math.round((bottom - top) * dpr);
+      const sourceWidth = (right - left) * dpr;
+      const sourceHeight = (bottom - top) * dpr;
+      const pixelWidth = Math.ceil(sourceWidth);
+      const pixelHeight = Math.ceil(sourceHeight);
       if (layer.width !== pixelWidth) layer.width = pixelWidth;
       if (layer.height !== pixelHeight) layer.height = pixelHeight;
       layer.style.left = `${left - bounds.left - element.clientLeft}px`;
@@ -93,7 +96,7 @@
         context.fillStyle = '#f6f1ff';
         context.fillRect(0, 0, pixelWidth, pixelHeight);
       }
-      context.drawImage(canvas, left * dpr, top * dpr, pixelWidth, pixelHeight, 0, 0, pixelWidth, pixelHeight);
+      context.drawImage(canvas, left * dpr, top * dpr, sourceWidth, sourceHeight, 0, 0, pixelWidth, pixelHeight);
     }
   }
 
@@ -155,17 +158,31 @@
     if (!document.hidden) draw();
   }
 
-  addEventListener('pointermove', event => {
-    if (event.pointerType === 'touch') return;
-    pointer.x = event.clientX;
-    pointer.y = event.clientY;
+  function updatePointer({ clientX, clientY }) {
+    pointer.x = clientX;
+    pointer.y = clientY;
     pointer.active = true;
     if (reduced.matches) restart();
-  }, { capture: true, passive: true });
+  }
 
   function clearPointer() {
     pointer.active = false;
     if (reduced.matches) restart();
+  }
+
+  addEventListener('pointermove', event => {
+    if (event.pointerType !== 'touch') updatePointer(event);
+  }, { capture: true, passive: true });
+
+  function updateTouch(event) {
+    const touch = event.touches[0];
+    if (touch) updatePointer(touch);
+    else clearPointer();
+  }
+
+  // Passive touch events keep tracking the finger during native scrolling.
+  for (const event of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) {
+    addEventListener(event, updateTouch, { capture: true, passive: true });
   }
 
   document.documentElement.addEventListener('pointerleave', clearPointer);
