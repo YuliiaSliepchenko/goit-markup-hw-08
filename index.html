@@ -36,7 +36,7 @@
     />
 
     <link rel="stylesheet" href="./css/main.min.css" />
-    <link rel="stylesheet" href="./css/home-layout.css?v=20261211-faq" />
+    <link rel="stylesheet" href="./css/home-layout.css?v=20261211-hero-full" />
     <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -357,7 +357,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </header>
     <main class="home-content">
-      <section class="hero-section">
+      <section class="hero-section hero-section--full-image">
+        <picture class="hero-section__picture" aria-hidden="true">
+          <source media="(min-width: 1199px)" srcset="./images/adaptive/hero-bg.jpg 1x, ./images/adaptive/hero-bg-2x.jpg 2x" width="1600" height="598" />
+          <source media="(min-width: 768px) and (min-resolution: 2dppx)" srcset="./images/adaptive/hero-tablet-2x.jpg" width="1536" height="768" />
+          <source media="(min-width: 768px)" srcset="./images/adaptive/hero-tablet.jpg" width="768" height="399" />
+          <source media="(min-resolution: 2dppx)" srcset="./images/adaptive/hero-mobile2x.jpg" width="960" height="798" />
+          <img src="./images/adaptive/hero-mobile.jpg" alt="" width="480" height="480" fetchpriority="high" />
+        </picture>
         <div class="conteiner hero-section__conteiner">
           <h1 class="hero-section__title">
             Технології майбутнього <br />у руках ваших дітей!
