@@ -7,7 +7,8 @@
   const surfaces = [];
   for (const element of document.querySelectorAll('.home-header, .home-content > section, .footer-section')) {
     const style = getComputedStyle(element);
-    if (style.backgroundImage !== 'none') continue;
+    const hasHeroPicture = element.classList.contains('hero-section--full-image');
+    if (style.backgroundImage !== 'none' && !hasHeroPicture) continue;
     const layer = document.createElement('canvas');
     const context = layer.getContext('2d');
     if (!context) continue;
