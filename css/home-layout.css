@@ -344,6 +344,13 @@
   font-size: 1rem;
 }
 
+[aria-labelledby="home-tools-title"] > .home-band__inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
 .home-content .clients > .home-band__inner .clients-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
