@@ -499,7 +499,37 @@
   }
 }
 
+.home-header .mobile-home {
+  display: none;
+}
+
 @media (max-width: 767.98px) {
+  /* Keep the isolated starfield header above the hero while the menu slides. */
+  .home-header {
+    position: relative;
+    z-index: 10;
+  }
+
+  .home-header .header__logo {
+    display: none;
+  }
+
+  .home-header .mobile-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .mobile-home span {
+    padding: 9px 14px;
+    border: 1px solid currentColor;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
   .home-header .header__nav {
     width: 100%;
     justify-content: space-between;
